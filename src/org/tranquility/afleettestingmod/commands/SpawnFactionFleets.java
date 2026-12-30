@@ -9,6 +9,7 @@ import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.impl.campaign.fleets.FleetFactoryV3;
 import com.fs.starfarer.api.impl.campaign.fleets.FleetParamsV3;
 import com.fs.starfarer.api.impl.campaign.ids.*;
+import com.fs.starfarer.api.impl.campaign.procgen.themes.RemnantSeededFleetManager;
 import com.fs.starfarer.api.util.Misc;
 import org.lazywizard.console.BaseCommandWithSuggestion;
 import org.lazywizard.console.CommonStrings;
@@ -18,8 +19,6 @@ import org.tranquility.afleettestingmod.FleetStatData;
 
 import java.util.List;
 import java.util.Random;
-
-import static com.fs.starfarer.api.impl.campaign.procgen.themes.RemnantSeededFleetManager.initRemnantFleetProperties;
 
 public class SpawnFactionFleets implements BaseCommandWithSuggestion {
     private static final List<String> MODIFIERS = List.of("-", "-a", "-c", "-f", "-i", "-o", "-r", "-t", "-v");
@@ -160,7 +159,7 @@ public class SpawnFactionFleets implements BaseCommandWithSuggestion {
             else {
                 Global.getSector().getCurrentLocation().spawnFleet(Global.getSector().getPlayerFleet(), 0f, 0f, fleet);
                 if (!testMode) fleet.getMemoryWithoutUpdate().set(MemFlags.FLEET_IGNORES_OTHER_FLEETS, true, 0.2f);
-                if (useRemnantProperties) initRemnantFleetProperties(null, fleet, false);
+                if (useRemnantProperties) RemnantSeededFleetManager.initRemnantFleetProperties(null, fleet, false);
                 if (disableAI) {
                     fleet.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_MAKE_ALLOW_DISENGAGE, true);
                     fleet.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_MAKE_AGGRESSIVE, true);

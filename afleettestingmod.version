@@ -4,10 +4,10 @@
 	"modThreadId": 27367,
 	"modVersion": {
 		"major": 2,
-		"minor": 0,
+		"minor": 1,
 		"patch": 0
 	},
-	"starsectorVersion": "0.98.5a-RC4",
+	"starsectorVersion": "0.98.5a-RC10",
 	"directDownloadURL": "https://github.com/Tranquiliti/Adversary/releases/latest/download/AFleetTestingMod.zip",
 	"changelogURL": "https://raw.githubusercontent.com/Tranquiliti/AFleetTestingMod/main/changelog.txt"
 }

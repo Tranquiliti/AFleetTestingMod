@@ -1,3 +1,17 @@
+Version 2.1.0
+
+* Changes to "InitiateFleetTest" command
+  - Added Heavy Industry and player-ownership to the storage market to allow for s-mod changing
+  - Now sorts the added storage cargo items
+  - "AddSupplies", "AddCrew", "AddFuel", and "Repair" commands now only execute with the "CLEAR" augment
+  - In Survival mode, unset the storage entity's "$abandonedStation" key to allow interaction with abandoned stations
+* Updated "SpawnDwellerFleets" command to account for Survival mode changes and new Juvenile Dweller strength
+* Modified output text of "ShowExceptionalPodOfficers" command
+* Moved "presetOfficers.json" to the "afleettestingmodConfig" folder
+* Added "Slow Low Tech" exceptional officer preset to "presetOfficers.json"
+
+
+
 Version 2.0.0 (Update for Starsector 0.98.5a)
 
 * Changes to "InitiateFleetTest" command

@@ -5,6 +5,7 @@ import com.fs.starfarer.api.campaign.CampaignFleetAPI;
 import com.fs.starfarer.api.campaign.InteractionDialogAPI;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.impl.campaign.ids.MemFlags;
+import com.fs.starfarer.api.impl.campaign.procgen.themes.RemnantSeededFleetManager;
 import com.fs.starfarer.api.impl.campaign.rulecmd.BaseCommandPlugin;
 import com.fs.starfarer.api.util.Misc;
 import org.magiclib.bounty.ActiveBounty;
@@ -12,8 +13,6 @@ import org.magiclib.bounty.MagicBountyCoordinator;
 
 import java.util.List;
 import java.util.Map;
-
-import static com.fs.starfarer.api.impl.campaign.procgen.themes.RemnantSeededFleetManager.initRemnantFleetProperties;
 
 @SuppressWarnings("unused")
 public class AFTMBountyScript extends BaseCommandPlugin {
@@ -33,7 +32,7 @@ public class AFTMBountyScript extends BaseCommandPlugin {
         }
 
         CampaignFleetAPI fleet = bounty.getFleet();
-        initRemnantFleetProperties(null, fleet, false);
+        RemnantSeededFleetManager.initRemnantFleetProperties(null, fleet, false);
         fleet.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_MAKE_ALLOW_DISENGAGE, true);
         fleet.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_PATROL_FLEET, false);
 

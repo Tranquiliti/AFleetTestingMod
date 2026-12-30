@@ -90,6 +90,16 @@ public class SpawnDwellerFleets implements BaseCommandWithSuggestion {
                     losses.add(fmd.getMember());
                 }
 
+                float substrateMult = Misc.isExtended() ? Global.getSettings().getFloat("ext_substrateDropFraction") : 1f;
+
+                if (str == DwellerCMD.DwellerStrength.JUVENILE) {
+                    if (Misc.isExtended()) {
+                        substrateMult *= DwellerCMD.JUVENILE_SUBSTRATE_DROP_MULT_EXT;
+                    } else {
+                        substrateMult *= DwellerCMD.JUVENILE_SUBSTRATE_DROP_MULT;
+                    }
+                }
+
                 float min = 0f;
                 float max = 0f;
                 boolean gotGuaranteed = false;
@@ -123,6 +133,10 @@ public class SpawnDwellerFleets implements BaseCommandWithSuggestion {
                     }
                 }
 
+                min *= substrateMult;
+                max *= substrateMult;
+
+                long seed = new Random().nextLong();
                 Random random = Misc.getRandom(seed, 50);
                 int substrate = 0;
                 if (min + max < 1f) {
@@ -148,12 +162,12 @@ public class SpawnDwellerFleets implements BaseCommandWithSuggestion {
 
         config.alwaysAttackVsAttack = true;
         config.alwaysHarry = true;
+        config.showTransponderStatus = false;
         config.lootCredits = false;
 
         config.showCommLinkOption = false;
         config.showEngageText = false;
         config.showFleetAttitude = false;
-        config.showTransponderStatus = false;
         config.showWarningDialogWhenNotHostile = false;
         config.impactsAllyReputation = false;
         config.impactsEnemyReputation = false;

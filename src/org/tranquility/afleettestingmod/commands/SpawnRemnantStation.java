@@ -12,6 +12,7 @@ import com.fs.starfarer.api.impl.campaign.fleets.FleetFactoryV3;
 import com.fs.starfarer.api.impl.campaign.ids.*;
 import com.fs.starfarer.api.impl.campaign.procgen.themes.RemnantOfficerGeneratorPlugin;
 import com.fs.starfarer.api.impl.campaign.procgen.themes.RemnantStationFleetManager;
+import com.fs.starfarer.api.impl.campaign.procgen.themes.RemnantThemeGenerator;
 import com.fs.starfarer.api.util.Misc;
 import org.lazywizard.console.BaseCommand;
 import org.lazywizard.console.CommonStrings;
@@ -19,8 +20,6 @@ import org.lazywizard.console.Console;
 import org.lwjgl.util.vector.Vector2f;
 
 import java.util.Random;
-
-import static com.fs.starfarer.api.impl.campaign.procgen.themes.RemnantThemeGenerator.addRemnantStationInteractionConfig;
 
 public class SpawnRemnantStation implements BaseCommand {
     @Override
@@ -67,7 +66,7 @@ public class SpawnRemnantStation implements BaseCommand {
         fleet.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_MAKE_ALLOW_DISENGAGE, true);
         fleet.addTag(Tags.NEUTRINO_HIGH);
         fleet.setStationMode(true);
-        addRemnantStationInteractionConfig(fleet);
+        RemnantThemeGenerator.addRemnantStationInteractionConfig(fleet);
         system.addEntity(fleet);
         fleet.clearAbilities();
         fleet.addAbility(Abilities.TRANSPONDER);

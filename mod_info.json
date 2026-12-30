@@ -5,11 +5,11 @@
 	"author": "Tranquility",
 	"version": {
 		"major": 2,
-		"minor": 0,
+		"minor": 1,
 		"patch": 0
 	},
 	"description": "A test mod that adds simulator-only target practice ships, two main menu missions, several console commands, and test-only [REDACTED] MagicBounties - all for fleet testing purposes.",
-	"gameVersion": "0.98.5a-RC4",
+	"gameVersion": "0.98.5a-RC10",
 	"jars": [
 		"jars/AFleetTestingMod.jar"
 	]

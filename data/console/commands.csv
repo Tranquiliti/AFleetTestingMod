@@ -16,6 +16,7 @@ ShowPlayerDMods,org.tranquility.afleettestingmod.commands.ShowPlayerDMods,"fleet
 SpawnDwellerFleets,org.tranquility.afleettestingmod.commands.SpawnDwellerFleets,"fleettesting,campaign,cheat",spawndwellerfleets [str] [numFleets],"Spawns a number of Shrouded Dweller manifestations. Size of the manifestation varies based on the specified strength.
 
 'str' - Dictates the strength of the Shrouded Dweller manifestation, defaulting to ""HIGH"" if not specified:
+ ""JUVENILE"" - Feeble Manifestation
  ""LOW"" - Lesser Manifestation
  ""MEDIUM"" - Greater Manifestation
  ""HIGH"" - Transcendent Manifestation
