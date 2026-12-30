@@ -56,6 +56,22 @@
 		}
 	},
 
+	"sleeper_slow_low_tech":{
+		"faction":"tritachyon",
+		"level":7,
+		"personality":"steady",
+		"isExceptional":true,
+		"skills":{
+			"helmsmanship":2,
+			"ballistic_mastery":2,
+			"field_modulation":2,
+			"gunnery_implants":2,
+			"ordnance_expert":2,
+			"target_analysis":1,
+			"combat_endurance":1
+		}
+	},
+
 	"sleeper_hull_tank":{
 		"faction":"hegemony",
 		"level":7,

@@ -113,7 +113,7 @@ public class AddPresetOfficers implements BaseCommandWithSuggestion {
 
     @SuppressWarnings("unchecked")
     private JSONObject loadPresetOfficers() throws JSONException, IOException {
-        JSONObject presets = Global.getSettings().getMergedJSON("data/config/presetOfficers.json");
+        JSONObject presets = Global.getSettings().getMergedJSON("data/config/afleettestingmodConfig/presetOfficers.json");
         presetOfficerIds = new ArrayList<>(presets.length());
         presets.sortedKeys().forEachRemaining(id -> presetOfficerIds.add((String) id));
 
