@@ -155,7 +155,7 @@ public class SpawnFactionFleets implements BaseCommandWithSuggestion {
 
             if (verbose) statData.addStat(fleet);
 
-            if (clear) fleet.despawn();
+            if (clear) fleet.getFleetData().clear();
             else {
                 Global.getSector().getCurrentLocation().spawnFleet(Global.getSector().getPlayerFleet(), 0f, 0f, fleet);
                 if (!testMode) fleet.getMemoryWithoutUpdate().set(MemFlags.FLEET_IGNORES_OTHER_FLEETS, true, 0.2f);

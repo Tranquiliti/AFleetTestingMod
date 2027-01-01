@@ -1,3 +1,11 @@
+Version 2.1.1
+
+* "AddMaxRandomDMods" no longer adds d-mods with the "DO_can_not_add" tag to match how Derelict Operations adds d-mods
+* Added battle difficulty score to "ShowFleetStats" command output
+* Optimized slightly the 'c' option for "SpawnFactionFleets" command
+
+
+
 Version 2.1.0
 
 * Changes to "InitiateFleetTest" command

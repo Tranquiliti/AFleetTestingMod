@@ -3,6 +3,7 @@ package org.tranquility.afleettestingmod.commands;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.DModManager;
+import com.fs.starfarer.api.impl.campaign.ids.Tags;
 import org.lazywizard.console.BaseCommandWithSuggestion;
 import org.lazywizard.console.CommonStrings;
 import org.lazywizard.console.Console;
@@ -31,7 +32,8 @@ public class AddMaxRandomDMods implements BaseCommandWithSuggestion {
         for (FleetMemberAPI member : Global.getSector().getPlayerFleet().getFleetData().getMembersListCopy())
             if (!onlyOneType || member.getHullId().equals(args)) {
                 int addDModCount = DModManager.MAX_DMODS_FROM_COMBAT - DModManager.getNumDMods(member.getVariant());
-                if (addDModCount > 0) DModManager.addDMods(member, false, addDModCount, null);
+                if (addDModCount > 0)
+                    DModManager.addDMods(member.getVariant(), false, addDModCount, Tags.HULLMOD_DO_CAN_NOT_ADD, false, null);
                 DModManager.setDHull(member.getVariant());
             }
 
