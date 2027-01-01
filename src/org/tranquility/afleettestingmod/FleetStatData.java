@@ -37,6 +37,7 @@ public class FleetStatData {
     private float realDP = 0;
     private float fleetFP = 0;
     private float baseXP = 0;
+    private float battleDifficultyScore = 0;
     private float effectiveStrength = 0;
     private float autoResolveStrength = 0;
 
@@ -81,6 +82,7 @@ public class FleetStatData {
         numCapitals += fleet.getNumCapitals();
         fleetFP += fleet.getFleetPoints();
         baseXP += AFTMUtil.getBaseXP(fleet);
+        battleDifficultyScore += AFTMUtil.getBattleDifficultyScore(fleet);
         effectiveStrength += fleet.getEffectiveStrength();
         autoResolveStrength += AFTMUtil.computeDataForFleet(fleet);
     }
@@ -104,6 +106,7 @@ public class FleetStatData {
         numCruisers /= numFleets;
         numCapitals /= numFleets;
         baseXP /= numFleets;
+        battleDifficultyScore /= numFleets;
         effectiveStrength /= numFleets;
         autoResolveStrength /= numFleets;
     }
@@ -127,6 +130,7 @@ public class FleetStatData {
         print.append(totalAvgStr).append(" effective DP: ").append(FORMAT.format(realDP));
         print.append(totalAvgStr).append(" ship FP: ").append(FORMAT.format(fleetFP));
         print.append(totalAvgStr).append(" base XP: ").append(FORMAT.format(baseXP));
+        print.append(totalAvgStr).append(" battle difficulty score: ").append(FORMAT.format(battleDifficultyScore));
         print.append(totalAvgStr).append(" effective strength: ").append(FORMAT.format(effectiveStrength));
         print.append(totalAvgStr).append(" auto-resolve strength: ").append(FORMAT.format(autoResolveStrength)).append("\n");
     }

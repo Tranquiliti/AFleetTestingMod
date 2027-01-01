@@ -2,6 +2,8 @@ package org.tranquility.afleettestingmod;
 
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.CampaignFleetAPI;
+import com.fs.starfarer.api.characters.OfficerDataAPI;
+import com.fs.starfarer.api.characters.PersonAPI;
 import com.fs.starfarer.api.combat.BaseEveryFrameCombatPlugin;
 import com.fs.starfarer.api.combat.MutableShipStatsAPI;
 import com.fs.starfarer.api.combat.ShieldAPI;
@@ -9,6 +11,7 @@ import com.fs.starfarer.api.combat.ShipHullSpecAPI;
 import com.fs.starfarer.api.fleet.FleetGoal;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.BattleAutoresolverPluginImpl;
+import com.fs.starfarer.api.impl.campaign.DModManager;
 import com.fs.starfarer.api.input.InputEventAPI;
 import com.fs.starfarer.api.mission.FleetSide;
 import com.fs.starfarer.api.mission.MissionDefinitionAPI;
@@ -19,7 +22,9 @@ import org.lwjgl.util.vector.Vector2f;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Utility class for A Fleet Testing Mod
@@ -131,6 +136,92 @@ public final class AFTMUtil {
         xp *= Global.getSettings().getFloat("xpGainMult");
 
         return xp;
+    }
+
+    // See com.fs.starfarer.api.impl.campaign.FleetEncounterContext's computeBattleDifficulty() for vanilla implementation
+    public static float getBattleDifficultyScore(CampaignFleetAPI fleet) {
+        if (fleet.isPlayerFleet()) return getBattleDifficultyScorePlayer(fleet);
+        else return getBattleDifficultyScoreEnemy(fleet);
+    }
+
+    public static float getBattleDifficultyScorePlayer(CampaignFleetAPI fleet) {
+        float scorePlayer = 0f;
+
+        float officerBase = 30;
+        float officerPerLevel = 15;
+        float baseMult = 2f;
+        float dModMult = 0.9f;
+
+        float maxPlayserShipScore = 0f;
+
+        officerBase *= 0.5f;
+        officerPerLevel *= 0.5f;
+        Set<PersonAPI> seenOfficers = new HashSet<>();
+        int unofficeredShips = 0;
+        for (FleetMemberAPI member : fleet.getFleetData().getMembersListCopy()) {
+            if (member.isMothballed()) continue;
+            float mult = baseMult;
+            if (member.isStation()) mult *= 1f;
+            else if (member.isCivilian()) mult *= 0.25f;
+            if (member.getCaptain() != null && !member.getCaptain().isDefault()) {
+                scorePlayer += officerBase + officerPerLevel * Math.max(1f, member.getCaptain().getStats().getLevel());
+                seenOfficers.add(member.getCaptain());
+            } else if (!member.isCivilian()) {
+                unofficeredShips++;
+            }
+            int dMods = DModManager.getNumDMods(member.getVariant());
+            for (int i = 0; i < dMods; i++) {
+                mult *= dModMult;
+            }
+            float currShipBaseScore = member.getFleetPointCost() * mult;
+            scorePlayer += currShipBaseScore;
+            maxPlayserShipScore = Math.max(maxPlayserShipScore, currShipBaseScore);
+        }
+
+        // so that removing officers from ships prior to a fight doesn't increase the XP gained
+        // otherwise would usually be optimal to do this prior to every fight for any officers
+        // on ships that aren't expected to be deployed
+        for (OfficerDataAPI od : Global.getSector().getPlayerFleet().getFleetData().getOfficersCopy()) {
+            if (seenOfficers.contains(od.getPerson())) continue;
+            if (od.getPerson().isPlayer()) continue;
+            if (!od.isActivated()) continue;
+            if (unofficeredShips <= 0) break;
+            unofficeredShips--;
+            scorePlayer += officerBase + officerPerLevel * Math.max(1f, od.getPerson().getStats().getLevel());
+        }
+
+        if (scorePlayer < 1) scorePlayer = 1;
+
+        return scorePlayer;
+    }
+
+    public static float getBattleDifficultyScoreEnemy(CampaignFleetAPI fleet) {
+        float scoreEnemy = 0f;
+
+        float officerBase = 30;
+        float officerPerLevel = 15;
+        float baseMult = 2f;
+        float dModMult = 0.9f;
+
+        for (FleetMemberAPI member : fleet.getFleetData().getMembersListCopy()) {
+            if (member.isMothballed()) continue;
+            float mult = baseMult;
+            if (member.isStation()) mult *= 1f;
+            else if (member.isCivilian()) mult *= 0.25f;
+            if (member.getCaptain() != null && !member.getCaptain().isDefault()) {
+                scoreEnemy += officerBase + officerPerLevel * Math.max(1f, member.getCaptain().getStats().getLevel());
+            }
+            int dMods = DModManager.getNumDMods(member.getVariant());
+            for (int i = 0; i < dMods; i++) {
+                mult *= dModMult;
+            }
+            scoreEnemy += member.getFleetPointCost() * mult;
+        }
+        scoreEnemy *= 0.6f;
+
+        if (scoreEnemy < 1) scoreEnemy = 1;
+
+        return scoreEnemy;
     }
 
     public static BaseEveryFrameCombatPlugin createSpeedUpPlugin() {
